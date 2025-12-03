@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты - Футбольный гид</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .contacts-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .contact-card {
+            background-color: #f8f9fa;
+            padding: 25px;
+            border-radius: 8px;
+            border-left: 4px solid #1e3c72;
+        }
+        
+        .contact-icon {
+            font-size: 2em;
+            margin-bottom: 15px;
+            color: #1e3c72;
+        }
+        
+        .contact-title {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        
+        .contact-info {
+            color: #555;
+            line-height: 1.6;
+        }
+        
+        .contact-info a {
+            color: #1e3c72;
+            text-decoration: none;
+        }
+        
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+        
+        .map-placeholder {
+            height: 300px;
+            background-color: #e0e0e0;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-style: italic;
+            margin-top: 30px;
+        }
+        
+        .contact-form {
+            background-color: #f8f9fa;
+            padding: 30px;
+            border-radius: 8px;
+            margin-top: 40px;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .form-group {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        .form-textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .submit-btn {
+            background-color: #1e3c72;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1.1em;
+        }
+        
+        .submit-btn:hover {
+            background-color: #2a5298;
+        }
+        
+        .faq-section {
+            margin-top: 40px;
+        }
+        
+        .faq-item {
+            background-color: white;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .faq-item:hover {
+            border-color: #1e3c72;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+        
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .faq-answer {
+            margin-top: 15px;
+            color: #555;
+            line-height: 1.6;
+            display: none;
+        }
+        
+        .faq-answer.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header>
+        <div class="container">
+            <h1>⚽ Футбольный гид</h1>
+            <p>Все о футболе для настоящих болельщиков</p>
+        </div>
+    </header>
+    
+    <!-- Навигация -->
+    <nav>
+        <div class="container">
+            <ul class="menu">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="shop.html">Магазин</a></li>
+                <li><a href="stadiums.html">Стадионы</a></li>
+                <li><a href="order.html">Заказать билеты</a></li>
+                <li><a href="contacts.html" class="active">Контакты</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- Основной контент -->
+    <main class="container">
+        <section class="welcome">
+            <h2>Контакты</h2>
+            <p>Свяжитесь с нами по любым вопросам</p>
+        </section>
+        
+        <!-- Внутренняя навигация -->
+        <div class="quick-nav">
+            <h3>Навигация по странице:</h3>
+            <p>
+                <a href="#contacts">Контакты</a> | 
+                <a href="#form">Форма обратной связи</a> | 
+                <a href="#faq">Частые вопросы</a> | 
+                <a href="#top">Наверх ↑</a>
+            </p>
+        </div>
+        
+        <!-- Контактная информация -->
+        <section id="contacts">
+            <h3>Наши контакты</h3>
+            <div class="contacts-container">
+                <div class="contact-card">
+                    <div class="contact-icon">📞</div>
+                    <h4 class="contact-title">Телефоны</h4>
+                    <div class="contact-info">
+                        <p><strong>Общие вопросы:</strong><br>
+                        +7 (495) 123-45-67</p>
+                        <p><strong>Заказ билетов:</strong><br>
+                        +7 (495) 123-45-68</p>
+                        <p><strong>Магазин:</strong><br>
+                        +7 (495) 123-45-69</p>
+                    </div>
+                </div>
+                
+                <div class="contact-card">
+                    <div class="contact-icon">✉️</div>
+                    <h4 class="contact-title">Электронная почта</h4>
+                    <div class="contact-info">
+                        <p><strong>Общие вопросы:</strong><br>
+                        <a href="mailto:info@footballguide.ru">info@footballguide.ru</a></p>
+                        <p><strong>Поддержка:</strong><br>
+                        <a href="mailto:support@footballguide.ru">support@footballguide.ru</a></p>
+                        <p><strong>Партнерство:</strong><br>
+                        <a href="mailto:partners@footballguide.ru">partners@footballguide.ru</a></p>
+                    </div>
+                </div>
+                
+                <div class="contact-card">
+                    <div class="contact-icon">🏢</div>
+                    <h4 class="contact-title">Адрес офиса</h4>
+                    <div class="contact-info">
+                        <p><strong>Адрес:</strong><br>
+                        г. Москва, ул. Спортивная, д. 15<br>
+                        Бизнес-центр "Стадион", офис 304</p>
+                        <p><strong>Часы работы:</strong><br>
+                        Пн-Пт: 9:00 - 18:00<br>
+                        Сб-Вс: 10:00 - 16:00</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+
+        
+        <!-- Форма обратной связи -->
+        <section id="form">
+            <div class="contact-form">
+                <h3>Форма обратной связи</h3>
+                <p>Заполните форму и мы свяжемся с вами в ближайшее время</p>
+                
+                <form id="contactForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Ваше имя *</label>
+                            <input type="text" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Телефон</label>
+                            <input type="tel" class="form-input">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Email *</label>
+                            <input type="email" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Тема обращения</label>
+                            <select class="form-input">
+                                <option value="">Выберите тему</option>
+                                <option value="order">Заказ билетов</option>
+                                <option value="shop">Магазин</option>
+                                <option value="question">Общий вопрос</option>
+                                <option value="cooperation">Сотрудничество</option>
+                                <option value="other">Другое</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Сообщение *</label>
+                        <textarea class="form-textarea" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Отправить сообщение</button>
+                </form>
+            </div>
+        </section>
+        
+        <!-- FAQ -->
+        <section id="faq" class="faq-section">
+            <h3>Часто задаваемые вопросы</h3>
+            
+            <div class="faq-item" onclick="toggleFAQ(1)">
+                <div class="faq-question">
+                    <span>Как заказать билеты на матч?</span>
+                    <span>▼</span>
+                </div>
+                <div class="faq-answer" id="faq-answer-1">
+                    <p>Чтобы заказать билеты, перейдите на страницу "Заказать билеты", выберите матч, укажите количество и тип билетов, заполните ваши данные. После подтверждения заказа вы получите билеты на email или сможете забрать их в кассе стадиона.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item" onclick="toggleFAQ(2)">
+                <div class="faq-question">
+                    <span>Сколько времени занимает доставка товаров из магазина?</span>
+                    <span>▼</span>
+                </div>
+                <div class="faq-answer" id="faq-answer-2">
+                    <p>Доставка по Москве - 1-2 рабочих дня. По России - 3-7 рабочих дней в зависимости от региона. Точные сроки доставки уточняйте при оформлении заказа.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item" onclick="toggleFAQ(3)">
+                <div class="faq-question">
+                    <span>Можно ли вернуть или обменять товар?</span>
+                    <span>▼</span>
+                </div>
+                <div class="faq-answer" id="faq-answer-3">
+                    <p>Да, в течение 14 дней с момента покупки вы можете вернуть или обменять товар при сохранении товарного вида, упаковки и чека. Товары с автографами и персонализированные товары возврату не подлежат.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item" onclick="toggleFAQ(4)">
+                <div class="faq-question">
+                    <span>Как оплатить заказ?</span>
+                    <span>▼</span>
+                </div>
+                <div class="faq-answer" id="faq-answer-4">
+                    <p>Мы принимаем оплату банковскими картами (Visa, Mastercard, Мир), через онлайн-банки (Сбербанк Онлайн, Тинькофф и др.), наличными при получении в офисе или курьеру.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Кнопка "Наверх" -->
+        <div style="text-align: center; margin-top: 40px;">
+            <a href="#top" style="display: inline-block; padding: 10px 20px; background-color: #1e3c72; color: white; text-decoration: none; border-radius: 4px;">
+                Наверх ↑
+            </a>
+        </div>
+    </main>
+    
+    <!-- Подвал -->
+    <footer>
+        <div class="container">
+            <p>© 2025 Футбольный гид. Все права защищены.</p>
+            <p>Футбол объединяет!</p>
+        </div>
+    </footer>
+
+    <script>
+        // Функция для FAQ
+        function toggleFAQ(number) {
+            const answer = document.getElementById(`faq-answer-${number}`);
+            answer.classList.toggle('show');
+            
+            const arrow = event.currentTarget.querySelector('.faq-question span:last-child');
+            arrow.textContent = arrow.textContent === '▼' ? '▲' : '▼';
+        }
+        
+        // Обработка формы обратной связи
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Здесь можно добавить отправку формы на сервер
+            // Для демо просто показываем сообщение
+            alert('Спасибо за ваше сообщение! Мы свяжемся с вами в ближайшее время.');
+            this.reset();
+        });
+        
+        // Плавная прокрутка для внутренних ссылок
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

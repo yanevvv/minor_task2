@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Магазин футбольной атрибутики - Футбольный гид</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Дополнительные стили для магазина */
+        .shop-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .filters {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 8px 16px;
+            background-color: #f0f0f0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background-color: #1e3c72;
+            color: white;
+            border-color: #1e3c72;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .product-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+            border: 1px solid #eee;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.12);
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .product-info {
+            padding: 20px;
+        }
+        
+        .product-title {
+            font-size: 1.1em;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        
+        .product-price {
+            color: #e74c3c;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-bottom: 15px;
+        }
+        
+        .product-category {
+            display: inline-block;
+            padding: 4px 10px;
+            background-color: #e8f4fc;
+            color: #1e3c72;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin-bottom: 10px;
+        }
+        
+        .buy-btn {
+            width: 100%;
+            padding: 10px;
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .buy-btn:hover {
+            background-color: #219653;
+        }
+        
+        .cart-summary {
+            background-color: #f8f9fa;
+            padding: 25px;
+            border-radius: 8px;
+            margin-top: 40px;
+            border-left: 4px solid #1e3c72;
+        }
+        
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .total {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #1e3c72;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px solid #ddd;
+        }
+        
+        .checkout-btn {
+            background-color: #1e3c72;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1.1em;
+            margin-top: 20px;
+        }
+        
+        .checkout-btn:hover {
+            background-color: #2a5298;
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header>
+        <div class="container">
+            <h1>⚽ Футбольный гид</h1>
+            <p>Все о футболе для настоящих болельщиков</p>
+        </div>
+    </header>
+    
+    <!-- Навигация -->
+    <nav>
+        <div class="container">
+            <ul class="menu">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="shop.html" class="active">Магазин</a></li>
+                <li><a href="stadiums.html">Стадионы</a></li>
+                <li><a href="order.html">Заказать билеты</a></li>
+                <li><a href="contacts.html">Контакты</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- Основной контент -->
+    <main class="container">
+        <section class="welcome">
+            <h2>Магазин футбольной атрибутики</h2>
+            <p>Официальная и лицензионная продукция лучших футбольных клубов мира</p>
+        </section>
+        
+        <!-- Внутренняя навигация -->
+        <div class="quick-nav">
+            <h3>Навигация по странице:</h3>
+            <p>
+                <a href="#products">Товары</a> | 
+                <a href="#filter">Фильтры</a> | 
+                <a href="#cart">Корзина</a> | 
+                <a href="#top">Наверх ↑</a>
+            </p>
+        </div>
+        
+        <!-- Фильтры -->
+        <section id="filter">
+            <div class="shop-header">
+                <h3>Фильтр по клубам:</h3>
+                <div class="filters">
+                    <button class="filter-btn active" onclick="filterProducts('all')">Все</button>
+                    <button class="filter-btn" onclick="filterProducts('russia')">Россия</button>
+                    <button class="filter-btn" onclick="filterProducts('england')">Англия</button>
+                    <button class="filter-btn" onclick="filterProducts('spain')">Испания</button>
+                    <button class="filter-btn" onclick="filterProducts('italy')">Италия</button>
+                    <button class="filter-btn" onclick="filterProducts('germany')">Германия</button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Товары (12 повторяющихся блоков) -->
+        <section id="products">
+            <h3>Наши товары:</h3>
+            <div class="products-grid" id="products-container">
+                <!-- Товары будут загружены через JavaScript -->
+            </div>
+        </section>
+        
+        <!-- Корзина -->
+        <section id="cart" class="cart-summary">
+            <h3>Ваша корзина</h3>
+            <div id="cart-items">
+                <p>Корзина пуста. Добавьте товары из каталога.</p>
+            </div>
+            <div id="cart-total" class="total"></div>
+            <button class="checkout-btn" onclick="proceedToCheckout()">Перейти к оформлению</button>
+        </section>
+    </main>
+    
+    <!-- Подвал -->
+    <footer>
+        <div class="container">
+            <p>© 2025 Футбольный гид. Все права защищены.</p>
+            <p>Футбол объединяет!</p>
+        </div>
+    </footer>
+
+    <script>
+        // Данные товаров (12 товаров)
+        const products = [
+            {
+                id: 1,
+                name: "Футболка Зенит 2024",
+                category: "russia",
+                price: 3490,
+                image: "https://avatars.mds.yandex.net/get-mpic/12300570/2a00000190df8d98e87e08c62dcdfd122ddf/orig",
+                description: "Официальная футболка ФК Зенит сезон 2024/25"
+            },
+            {
+                id: 2,
+                name: "Футболка ЦСКА домашняя",
+                category: "russia",
+                price: 3290,
+                image: "https://avatars.mds.yandex.net/i?id=d30794082503f7f33157309214157d36_l-5231853-images-thumbs&n=13",
+                description: "Домашняя форма ЦСКА 2024 года"
+            },
+            {
+                id: 3,
+                name: "Футболка Спартак",
+                category: "russia",
+                price: 3390,
+                image: "https://cdn0.youla.io/files/images/720_720_out/62/ab/62ab39570247e3066f7a5595-1.jpg",
+                description: "Официальная футболка Спартака"
+            },
+            {
+                id: 4,
+                name: "Футболка Манчестер Юнайтед",
+                category: "england",
+                price: 4590,
+                image: "https://n.cdn.cdek.shopping/images/shopping/giwwSeImXbVgf6ce.jpg?v=1",
+                description: "Домашняя форма Манчестер Юнайтед 2024"
+            },
+            {
+                id: 5,
+                name: "Футболка Ливерпуль",
+                category: "england",
+                price: 4490,
+                image: "https://cdn1.ozone.ru/s3/multimedia-t/6639394961.jpg",
+                description: "Футболка Ливерпуль с автографом игроков"
+            },
+            {
+                id: 6,
+                name: "Футболка Челси",
+                category: "england",
+                price: 4390,
+                image: "https://a.lmcdn.ru/img600x866/A/D/AD094EMLWR51_1_v2.jpg",
+                description: "Официальная форма Челси"
+            },
+            {
+                id: 7,
+                name: "Футболка Реал Мадрид",
+                category: "spain",
+                price: 4790,
+                image: "https://avatars.mds.yandex.net/get-mpic/16699368/2a0000019942043fb2fdcb16cffca32a4659/orig",
+                description: "Домашняя форма Реал Мадрид 2024"
+            },
+            {
+                id: 8,
+                name: "Футболка Барселона",
+                category: "spain",
+                price: 4690,
+                image: "https://images.uzum.uz/cvp4sfmi4n37npanb2p0/original.jpg",
+                description: "Легендарная футболка Барселоны"
+            },
+            {
+                id: 9,
+                name: "Футболка Атлетико Мадрид",
+                category: "spain",
+                price: 4290,
+                image: "https://avatars.mds.yandex.net/i?id=3c0276e68092584e15c58142fe63c6d2_l-5877477-images-thumbs&n=13",
+                description: "Форма Атлетико Мадрид"
+            },
+            {
+                id: 10,
+                name: "Футболка Ювентус",
+                category: "italy",
+                price: 4490,
+                image: "https://avatars.mds.yandex.net/get-mpic/16174181/2a000001994d31ac8a8cda8c14424072ce57/orig",
+                description: "Черно-белая полоска Ювентуса"
+            },
+            {
+                id: 11,
+                name: "Футболка Милан",
+                category: "italy",
+                price: 4390,
+                image: "https://static.baza.farpost.ru/v/1617718430339_bulletin",
+                description: "Красно-черная форма Милана"
+            },
+            {
+                id: 12,
+                name: "Футболка Бавария Мюнхен",
+                category: "germany",
+                price: 4590,
+                image: "https://avatars.mds.yandex.net/get-mpic/14816102/2a000001995f25e1bc9469c7ed0758806afe/orig",
+                description: "Форма немецкого чемпиона"
+            }
+        ];
+
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+        // Функция для отображения товаров
+        function renderProducts(filter = 'all') {
+            const container = document.getElementById('products-container');
+            container.innerHTML = '';
+            
+            const filteredProducts = filter === 'all' 
+                ? products 
+                : products.filter(p => p.category === filter);
+            
+            filteredProducts.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.dataset.category = product.category;
+                
+                card.innerHTML = `
+                    <img src="${product.image}" alt="${product.name}" class="product-image">
+                    <div class="product-info">
+                        <div class="product-category">${getCategoryName(product.category)}</div>
+                        <h4 class="product-title">${product.name}</h4>
+                        <p>${product.description}</p>
+                        <div class="product-price">${product.price.toLocaleString()} ₽</div>
+                        <button class="buy-btn" onclick="addToCart(${product.id})">
+                            Добавить в корзину
+                        </button>
+                    </div>
+                `;
+                
+                container.appendChild(card);
+            });
+        }
+
+        // Функция фильтрации
+        function filterProducts(category) {
+            // Обновляем активные кнопки
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            renderProducts(category);
+        }
+
+        // Функция добавления в корзину
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    quantity: 1
+                });
+            }
+            
+            // Сохраняем в localStorage
+            localStorage.setItem('cart', JSON.stringify(cart));
+            
+            // Обновляем отображение корзины
+            updateCartDisplay();
+            
+            // Показываем сообщение
+            alert(`Товар "${product.name}" добавлен в корзину!`);
+        }
+
+        // Функция обновления корзины
+        function updateCartDisplay() {
+            const cartItemsDiv = document.getElementById('cart-items');
+            const cartTotalDiv = document.getElementById('cart-total');
+            
+            if (cart.length === 0) {
+                cartItemsDiv.innerHTML = '<p>Корзина пуста. Добавьте товары из каталога.</p>';
+                cartTotalDiv.innerHTML = '';
+                return;
+            }
+            
+            let total = 0;
+            let itemsHTML = '';
+            
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                itemsHTML += `
+                    <div class="cart-item">
+                        <span>${item.name} (${item.quantity} шт.)</span>
+                        <span>${itemTotal.toLocaleString()} ₽</span>
+                    </div>
+                `;
+            });
+            
+            cartItemsDiv.innerHTML = itemsHTML;
+            cartTotalDiv.innerHTML = `Итого: ${total.toLocaleString()} ₽`;
+        }
+
+        // Функция перехода к оформлению
+        function proceedToCheckout() {
+            if (cart.length === 0) {
+                alert('Корзина пуста! Добавьте товары перед оформлением.');
+                return;
+            }
+            
+            // Сохраняем корзину и переходим на страницу оформления
+            localStorage.setItem('cart', JSON.stringify(cart));
+            window.location.href = 'order.html';
+        }
+
+        // Вспомогательная функция
+        function getCategoryName(categoryCode) {
+            const categories = {
+                'russia': 'Россия',
+                'england': 'Англия',
+                'spain': 'Испания',
+                'italy': 'Италия',
+                'germany': 'Германия'
+            };
+            return categories[categoryCode] || categoryCode;
+        }
+
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            updateCartDisplay();
+        });
+    </script>
+</body>
+</html>
